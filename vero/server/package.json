@@ -1,0 +1,15 @@
+{
+  "name": "vero-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vero Messenger web app (Node.js static server with SPA routing).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "echo \"Vero web: prebuilt, nothing to build\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "SEE LICENSE IN ../LICENSE"
+}

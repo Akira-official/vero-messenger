@@ -1,0 +1,147 @@
+{
+  "expo": {
+    "name": "Vero",
+    "slug": "vero",
+    "version": "1.6.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "vero",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0C0E0D"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.vero.messenger",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSFaceIDUsageDescription": "Vero uses Face ID to unlock the app when app lock is on."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#D6A657",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.vero.messenger",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.REQUEST_INSTALL_PACKAGES",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "blockedPermissions": [
+        "android.permission.WRITE_CONTACTS"
+      ],
+      "versionCode": 10600
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "name": "Vero Messenger",
+      "shortName": "Vero",
+      "description": "Private, end-to-end encrypted messenger.",
+      "themeColor": "#050A14",
+      "backgroundColor": "#050A14",
+      "display": "standalone",
+      "lang": "en"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-sqlite",
+      "expo-video",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Vero uses Face ID to unlock the app when app lock is on."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Vero uses the microphone for calls and to record voice messages and videos you send end-to-end encrypted.",
+          "recordAudioAndroid": true,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#D6A657"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Vero needs access to your photos so you can send them end-to-end encrypted.",
+          "cameraPermission": "Vero uses the camera for video calls and for photos you send end-to-end encrypted.",
+          "microphonePermission": "Vero uses the microphone for calls and to record voice messages and videos you send end-to-end encrypted."
+        }
+      ],
+      "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Vero uses the camera to scan QR codes (adding contacts, linking devices) and to take photos you send end-to-end encrypted.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "Vero checks which of your contacts use Vero. Only short hash prefixes leave your device, never names or numbers."
+        }
+      ],
+      [
+        "./plugins/withVeroCalls",
+        {
+          "cameraPermission": "Vero uses the camera for video calls and for photos you send end-to-end encrypted.",
+          "microphonePermission": "Vero uses the microphone for calls and to record voice messages and videos you send end-to-end encrypted."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Vero uses your location only when you choose to share it in a chat. It is sent end-to-end encrypted.",
+          "isAndroidBackgroundLocationEnabled": false,
+          "isIosBackgroundLocationEnabled": false
+        }
+      ],
+      [
+        "expo-quick-actions",
+        {
+          "androidIcons": {
+            "chat_shortcut": {
+              "foregroundImage": "./assets/android-icon-foreground.png",
+              "backgroundColor": "#D6A657"
+            }
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "runtimeVersion": "vero-native-1",
+    "updates": {
+      "enabled": true,
+      "url": "https://atherhost.online/api/ota/manifest",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0,
+      "codeSigningCertificate": "./certs/certificate.pem",
+      "codeSigningMetadata": {
+        "keyid": "main",
+        "alg": "rsa-v1_5-sha256"
+      }
+    }
+  }
+}

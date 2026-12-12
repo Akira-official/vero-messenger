@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- KLIPY sponsored slot for the Vero desktop app. Loaded only inside a sandboxed iframe (no
+     allow-same-origin), so it can't reach the app's storage or keys. The ad HTML arrives in the
+     URL fragment (never sent to any server) and replaces this document. -->
+<html><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"></head>
+<body style="margin:0">
+<script>
+(function () {
+  try {
+    var b64 = location.hash.slice(1).replace(/-/g, '+').replace(/_/g, '/');
+    var bin = atob(b64 + '==='.slice((b64.length + 3) % 4));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var html = new TextDecoder().decode(bytes);
+    document.open();
+    document.write(html);
+    document.close();
+  } catch (e) {}
+})();
+</script>
+</body></html>

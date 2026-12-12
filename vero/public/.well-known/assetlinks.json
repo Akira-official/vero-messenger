@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.vero.messenger",
+      "sha256_cert_fingerprints": ["7E:67:E8:D3:58:B9:B9:6F:92:49:18:19:D0:6C:B7:40:E9:30:0F:E6:A7:E9:FF:BD:A1:60:DE:79:DC:2C:BF:75"]
+    }
+  }
+]

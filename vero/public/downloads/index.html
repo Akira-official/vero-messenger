@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Vero</title>
+<meta name="description" content="Get Vero Messenger for Android, Windows and the web. Private, end-to-end encrypted.">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--bg:#F6F3EC;--fg:#16201B;--muted:#55605A;--line:#DCD6C8;--card:#FFFDF8;--accent:#D6A657;--onAccent:#0C0E0D;--pine:#1E4D3B}
+@media (prefers-color-scheme:dark){:root{--bg:#0C0E0D;--fg:#ECE7DC;--muted:#A3A89F;--line:#2A2E2B;--card:#141716}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 72px}
+header{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+header a{color:var(--fg);text-decoration:none}
+.badge{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--onAccent);display:grid;place-items:center;font-weight:800}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:44px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:560px;margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h2{margin:0;font-size:1.15rem}
+.card p{margin:0;color:var(--muted);font-size:.94rem;flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;background:var(--accent);color:var(--onAccent);font-weight:700;text-decoration:none}
+.btn.secondary{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+.meta{font-size:.82rem;color:var(--muted)}
+.steps{margin:40px 0 0;padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.steps h3{margin:0 0 8px;font-size:1rem}
+.steps ol{margin:0;padding-left:20px;color:var(--muted)}
+footer{margin-top:40px;font-size:.85rem;color:var(--muted)}
+footer a{color:var(--muted)}
+svg{width:22px;height:22px;flex:none}
+</style>
+</head>
+<body>
+<main>
+  <header><span class="badge">V</span><a href="/">Vero</a></header>
+  <h1>Get Vero</h1>
+  <p class="lead">Private messaging, end-to-end encrypted. Install it on your phone and computer; the apps keep themselves up to date.</p>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="android">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+      <h2 id="android">Android</h2>
+      <p>APK for Android 7 and newer. Updates arrive inside the app.</p>
+      <a class="btn" href="/downloads/Vero.apk">Download APK</a>
+      <span class="meta" data-meta="android">Latest version</span>
+    </section>
+    <section class="card" aria-labelledby="windows">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 20h20"/></svg>
+      <h2 id="windows">Windows</h2>
+      <p>Installer for Windows 10 and 11. Updates itself in the background.</p>
+      <a class="btn" href="/downloads/Vero-Setup.exe">Download for Windows</a>
+      <span class="meta" data-meta="windows">Latest version</span>
+    </section>
+    <section class="card" aria-labelledby="web">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      <h2 id="web">Web</h2>
+      <p>Use Vero in any modern browser, no install needed.</p>
+      <a class="btn secondary" href="/">Open Vero on the web</a>
+    </section>
+  </div>
+
+  <section class="steps" aria-labelledby="install">
+    <h3 id="install">Installing the Android app</h3>
+    <ol>
+      <li>Tap <strong>Download APK</strong> and open the file when it finishes.</li>
+      <li>If Android asks, allow installs from your browser ("Install unknown apps").</li>
+      <li>Tap <strong>Install</strong>. Next time, Vero offers updates itself.</li>
+    </ol>
+  </section>
+
+  <footer>© Vyoma Group · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
+</main>
+<script>
+(function () {
+  function size(n) { return n ? ' · ' + Math.round(n / 1048576) + ' MB' : ''; }
+  fetch('/downloads/vero-update.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+    if (!m || !m.version) return;
+    var a = document.querySelector('[data-meta="android"]');
+    if (a) a.textContent = 'Version ' + m.version + size(m.android && m.android.size);
+  }).catch(function () {});
+  fetch('/downloads/latest.yml', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+    var v = /^version:\s*(\S+)/m.exec(t), s = /^\s*size:\s*(\d+)/m.exec(t);
+    var w = document.querySelector('[data-meta="windows"]');
+    if (w && v) w.textContent = 'Version ' + v[1] + size(s && Number(s[1]));
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

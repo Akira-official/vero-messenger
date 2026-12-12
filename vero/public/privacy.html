@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vero Privacy Policy</title><meta name="description" content="How Vero Messenger handles your data.">
+<style>
+:root{--bg:#F6F3EC;--fg:#16201B;--muted:#55605A;--line:#DCD6C8;--accent:#9A6B1F;--card:#FFFDF8}
+@media (prefers-color-scheme:dark){:root{--bg:#0C0E0D;--fg:#ECE7DC;--muted:#A3A89F;--line:#2A2E2B;--accent:#D6A657;--card:#141716}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 16px 80px}a{color:var(--accent)}
+h1{font-size:2rem;line-height:1.2;margin:.2em 0 .6em}h2{margin-top:2em;font-size:1.3rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--card)}code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:.88em;word-break:break-all}
+header{display:flex;align-items:center;gap:10px;font-weight:700}header a{text-decoration:none;color:var(--fg)}
+.badge{width:30px;height:30px;border-radius:9px;background:#D6A657;color:#0C0E0D;display:grid;place-items:center;font-weight:800}
+</style></head><body><main><header><span class="badge">V</span><a href="/">Vero</a></header><h1>Vero Messenger – Privacy Policy</h1>
+<p><em>Last updated: 5 October 2026</em></p>
+<p>Vero Messenger (&quot;Vero&quot;, &quot;we&quot;) is a private messenger made by Vyoma Group.
+This policy explains what data Vero handles, why, and what control you have.
+Contact: <strong><a href="mailto:support@vyomagroup.online">support@vyomagroup.online</a></strong></p>
+<h2>1. The short version</h2>
+<ul>
+<li>Your messages, photos, files, voice notes, calls and stories are <strong>end-to-end
+encrypted</strong> on your device. Our servers store and deliver only encrypted data
+and <strong>cannot read it</strong>.</li>
+<li>We keep only what we need to run the service: your account, your profile,
+your devices&#39; public keys and the delivery metadata listed below.</li>
+<li>We do <strong>not</strong> sell your data, show ads, or use your data to train AI models.</li>
+</ul>
+<h2>2. Data we process</h2>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Why</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>E-mail address (and, if you sign in with Google, your Google name and e-mail)</td>
+<td>Sign-in, account recovery</td>
+<td>Our backend (Supabase)</td>
+</tr>
+<tr>
+<td>Username, display name, &quot;about&quot;, profile photo</td>
+<td>So contacts can find and recognise you</td>
+<td>Our backend</td>
+</tr>
+<tr>
+<td>Device public keys, device names, push-notification tokens</td>
+<td>Encryption and notifications</td>
+<td>Our backend</td>
+</tr>
+<tr>
+<td>Delivery metadata: who is in which chat, when messages are sent, message type, call times and outcome</td>
+<td>Delivering messages and calls</td>
+<td>Our backend</td>
+</tr>
+<tr>
+<td>Encrypted messages, attachments and stories</td>
+<td>Delivery to your devices and contacts</td>
+<td>Our backend, encrypted; deleted when you delete them or when they expire</td>
+</tr>
+<tr>
+<td>Optional: hashed e-mail / phone for &quot;find friends&quot;</td>
+<td>Only if you turn on discovery</td>
+<td>Our backend (hash only)</td>
+</tr>
+<tr>
+<td>Optional: encrypted chat backup</td>
+<td>Only if you turn on backup</td>
+<td>Vero cloud <strong>or</strong> your own Google Drive, as you choose</td>
+</tr>
+</tbody></table>
+<p>The decrypted copies of your messages live <strong>only on your devices</strong>. If you do
+not turn on backup, your chats stay only in your device&#39;s local storage.</p>
+<p><strong>Channels</strong> (public broadcast channels) are not end-to-end encrypted; the app
+says so on every channel screen.</p>
+<h2>3. Google user data</h2>
+<p>If you choose <strong>Sign in with Google</strong> or <strong>Connect Google Drive</strong>, Vero asks
+Google for:</p>
+<ul>
+<li><code>openid</code>, <code>email</code>, <code>profile</code> – to create and sign in to your Vero account
+with your Google name and e-mail address.</li>
+<li><code>https://www.googleapis.com/auth/drive.appdata</code> – access <strong>only</strong> to Vero&#39;s
+own hidden application folder in <strong>your</strong> Google Drive. Vero cannot see,
+read or change any other file in your Drive.</li>
+</ul>
+<p>How we use it:</p>
+<ul>
+<li>The Drive folder is used <strong>only</strong> to store and restore your end-to-end
+encrypted chat backup file (<code>vero-backup.bin</code>), which is encrypted on your
+device before upload with a key only you hold (your recovery key or
+passphrase). Neither Vero nor Google can read its contents.</li>
+<li>Google access and refresh tokens are stored <strong>only on your device</strong>. When an
+access token expires, the device sends the refresh token to our server
+function solely to obtain a new access token from Google; it is not stored
+or logged.</li>
+<li>We do not transfer Google user data to anyone, use it for advertising, sell
+it, or use it to train AI/ML models, and humans at Vero do not read it.</li>
+</ul>
+<p>Vero&#39;s use and transfer of information received from Google APIs adheres to the
+<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+including the <strong>Limited Use</strong> requirements.</p>
+<p>You can remove Vero&#39;s access at any time from the app (Settings → Chat backup →
+Disconnect Google Drive) or at <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>.
+Deleting the backup in the app deletes the file from your Drive.</p>
+<h2>4. Service providers</h2>
+<ul>
+<li><strong>Supabase</strong> – database, authentication, storage and realtime delivery.</li>
+<li><strong>Expo / Apple / Google push services</strong> – notification delivery. Notification
+content says only &quot;New message&quot; unless you enable sender names.</li>
+<li><strong>Google</strong> – only if you use Sign in with Google or Drive backup.</li>
+<li><strong>GIF search provider</strong> (Tenor/GIPHY) – only search terms, through our proxy,
+when you search for GIFs.</li>
+</ul>
+<h2>5. Retention and deletion</h2>
+<ul>
+<li>Disappearing messages and stories are deleted from the server when they expire.</li>
+<li>Deleted messages are wiped from the server (a tombstone remains).</li>
+<li>You can delete your backup at any time. To delete your account and its server
+data, e-mail us from your account&#39;s address; we delete it within 30 days.</li>
+</ul>
+<h2>6. Security</h2>
+<p>End-to-end encryption (X3DH + Double Ratchet), row-level security on every
+database table, private realtime channels, and app lock. No system is perfectly
+secure; please keep your device and recovery key safe.</p>
+<h2>7. Children</h2>
+<p>Vero is not intended for children under 13 (or the minimum age in your country).</p>
+<h2>8. Changes</h2>
+<p>We will update this page and the &quot;Last updated&quot; date when this policy changes.</p>
+<h2>9. Contact</h2>
+<p>Vyoma Group – <a href="mailto:support@vyomagroup.online">support@vyomagroup.online</a></p>
+</main></body></html>
